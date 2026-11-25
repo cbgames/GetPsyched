@@ -1,0 +1,7 @@
+[gd_scene format=3 uid="uid://c6e2wsdpt3rsj"]
+
+[ext_resource type="Script" uid="uid://clignhkw2t8ki" path="res://Code/data_column.gd" id="1_cwbaj"]
+
+[node name="Id" type="VBoxContainer" unique_id=1656667940]
+size_flags_horizontal = 3
+script = ExtResource("1_cwbaj")

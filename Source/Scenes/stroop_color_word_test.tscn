@@ -6,6 +6,7 @@
 [ext_resource type="Script" uid="uid://dv2fe1rr5df68" path="res://Code/test_screen.gd" id="4_ty3ca"]
 [ext_resource type="Script" uid="uid://cncufifp0g5kt" path="res://Code/delayed_button.gd" id="5_lmykn"]
 [ext_resource type="Material" uid="uid://dwu4p6afs54ug" path="res://Material/material_distraction.tres" id="6_tdspc"]
+[ext_resource type="Theme" uid="uid://bn4nbov8mo1b3" path="res://Styles/dataview_theme.tres" id="7_px5g8"]
 
 [node name="StroopColorWordTest" type="Control" unique_id=484783487]
 layout_mode = 3
@@ -325,6 +326,7 @@ text = "Exit"
 script = ExtResource("5_lmykn")
 
 [node name="Overlay" type="Panel" parent="." unique_id=1232265292]
+unique_name_in_owner = true
 visible = false
 material = ExtResource("6_tdspc")
 layout_mode = 1
@@ -334,6 +336,21 @@ anchor_bottom = 1.0
 grow_horizontal = 2
 grow_vertical = 2
 mouse_filter = 2
+
+[node name="HBoxContainer" type="HBoxContainer" parent="." unique_id=391284954]
+layout_mode = 0
+offset_left = 20.0
+offset_top = 20.0
+offset_right = 117.0
+offset_bottom = 60.0
+
+[node name="CheckButton" type="CheckButton" parent="HBoxContainer" unique_id=1121641182]
+layout_mode = 2
+
+[node name="Label" type="Label" parent="HBoxContainer" unique_id=360806426]
+layout_mode = 2
+theme = ExtResource("7_px5g8")
+text = "Overlay"
 
 [connection signal="screen_complete" from="IntroScreen1" to="." method="_on_screen_complete"]
 [connection signal="pressed" from="IntroScreen1/Panel/VBoxContainer/StartButton" to="IntroScreen1" method="_on_complete_button_pressed"]
@@ -353,3 +370,4 @@ mouse_filter = 2
 [connection signal="pressed" from="TestScreen2/Panel/VBoxContainer/HBoxContainer/Button4" to="TestScreen2" method="_on_button_4_pressed"]
 [connection signal="screen_complete" from="ResultScreen" to="." method="_on_screen_complete"]
 [connection signal="pressed" from="ResultScreen/Panel/VBoxContainer/ExitButton" to="ResultScreen" method="_on_complete_button_pressed"]
+[connection signal="toggled" from="HBoxContainer/CheckButton" to="." method="_on_check_button_toggled"]

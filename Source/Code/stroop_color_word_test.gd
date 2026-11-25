@@ -65,3 +65,8 @@ func add_data_to_trial(key, data) -> void:
 func store_trial_data() -> void:
 	Database.append_trial(trial_id, trial_data)
 	print(Database.debug_string())
+	Database.save_to_file()
+
+
+func _on_check_button_toggled(toggled_on: bool) -> void:
+	%Overlay.visible = toggled_on
