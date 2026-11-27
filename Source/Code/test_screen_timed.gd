@@ -60,25 +60,27 @@ func hide_info() -> void:
 		get_tree().create_timer(blank_time).timeout.connect(show_info)
 
 func hide_target() -> void:
+	Text.text = ""
+	target_index += 1
+	get_tree().create_timer(blank_time).timeout.connect(end_target)
+
+func avg(items : Array[int]) -> int:
+	if(len(items)<=0): return 0
+	return items.reduce(func(accum: float, n: float) -> float: return accum + n, 0) / len(items)
+
+func end_target() -> void:
 	if prompt_shown: # button not clicked
 		missed_count += 1
 		prompt_shown = false
 		times.append(blank_time+show_time)
-	Text.text = ""
-	target_index += 1
+		update_debug_info()
 	if target_index < target_count:
 		info_length = info_lengths[target_index]
-		get_tree().create_timer(blank_time).timeout.connect(show_info)
+		show_info()
 	else:
-		get_tree().create_timer(blank_time).timeout.connect(last_wait)
-
-func avg(items : Array[int]) -> int:
-	return items.reduce(func(accum: float, n: float) -> float: return accum + n, 0) / len(items)
-
-func last_wait() -> void:
-	var average_time = avg(times)
-	var results = { "correct" : correct_count, "missed" : missed_count, "incorrect" : incorrect_count, "avg_time" : average_time }
-	emit_signal("screen_complete", results)
+		var average_time = avg(times)
+		var results = { "correct" : correct_count, "missed" : missed_count, "incorrect" : incorrect_count, "avg_time" : average_time }
+		emit_signal("screen_complete", results)
 
 func randomize_prompts() -> void:
 	var info_count = prompt_count - target_count
@@ -94,7 +96,7 @@ func update_debug_info() -> void:
 	$Panel/DebugLayer/DebugText.text += str(avg(times))
 	$Panel/DebugLayer/DebugText.text += "s\nMissed: " + str(missed_count) + "\nIncorrect: " + str(incorrect_count)
 
-func button_test(value: int) -> void:
+func button_test() -> void:
 	if prompt_shown:
 		prompt_shown = false
 		if target_shown:
@@ -105,4 +107,4 @@ func button_test(value: int) -> void:
 	update_debug_info()
 
 func _on_button_1_pressed() -> void:
-	button_test(0)
+	button_test()

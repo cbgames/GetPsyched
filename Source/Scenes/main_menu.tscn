@@ -1,0 +1,72 @@
+[gd_scene format=3 uid="uid://dnacf1x5t1mpc"]
+
+[ext_resource type="Theme" uid="uid://banjv6ihjmfjh" path="res://Styles/default_theme.tres" id="1_28flt"]
+[ext_resource type="Script" uid="uid://d0d40k06om4wg" path="res://Code/main_menu.gd" id="2_48xlc"]
+
+[node name="MainMenu" type="Control" unique_id=1734856946]
+layout_mode = 3
+anchors_preset = 15
+anchor_right = 1.0
+anchor_bottom = 1.0
+grow_horizontal = 2
+grow_vertical = 2
+theme = ExtResource("1_28flt")
+script = ExtResource("2_48xlc")
+
+[node name="HBoxContainer" type="HBoxContainer" parent="." unique_id=1799651594]
+layout_mode = 1
+anchors_preset = 15
+anchor_right = 1.0
+anchor_bottom = 1.0
+grow_horizontal = 2
+grow_vertical = 2
+
+[node name="ContainerLeft" type="Container" parent="HBoxContainer" unique_id=248926058]
+layout_mode = 2
+size_flags_horizontal = 3
+
+[node name="VBoxContainer" type="VBoxContainer" parent="HBoxContainer" unique_id=949175419]
+layout_mode = 2
+size_flags_horizontal = 3
+size_flags_stretch_ratio = 2.0
+
+[node name="ContainerTop" type="Container" parent="HBoxContainer/VBoxContainer" unique_id=620020724]
+layout_mode = 2
+size_flags_horizontal = 3
+size_flags_vertical = 3
+
+[node name="RichTextLabel" type="RichTextLabel" parent="HBoxContainer/VBoxContainer" unique_id=445996614]
+layout_mode = 2
+size_flags_vertical = 3
+size_flags_stretch_ratio = 2.0
+bbcode_enabled = true
+text = "[b]Get Psyched![/b]"
+horizontal_alignment = 1
+vertical_alignment = 1
+
+[node name="Button" type="Button" parent="HBoxContainer/VBoxContainer" unique_id=564481069]
+layout_mode = 2
+text = "Test"
+
+[node name="Button2" type="Button" parent="HBoxContainer/VBoxContainer" unique_id=607358658]
+layout_mode = 2
+text = "Data
+"
+
+[node name="ContainerBottom" type="Container" parent="HBoxContainer/VBoxContainer" unique_id=1927718134]
+layout_mode = 2
+size_flags_horizontal = 3
+size_flags_vertical = 3
+size_flags_stretch_ratio = 3.0
+
+[node name="ContainerRight" type="Container" parent="HBoxContainer" unique_id=2126193951]
+layout_mode = 2
+size_flags_horizontal = 3
+
+[node name="CenterContainer" type="CenterContainer" parent="." unique_id=651999836]
+layout_mode = 0
+offset_right = 40.0
+offset_bottom = 40.0
+
+[connection signal="pressed" from="HBoxContainer/VBoxContainer/Button" to="." method="_on_test_button_pressed"]
+[connection signal="pressed" from="HBoxContainer/VBoxContainer/Button2" to="." method="_on_data_button_pressed"]

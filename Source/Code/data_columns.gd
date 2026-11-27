@@ -7,6 +7,14 @@ var max_length : int = 0
 @onready var columns : Dictionary[String, DataColumn] = { "id": %Columns.get_child(0) }
 var all_column_names : Array[String] = [ "id" ]
 
+func reset() -> void:
+	columns.clear()
+	all_column_names = []
+	while get_child_count() > 0:
+		remove_child(get_child(0))
+	max_length = 0
+	get_or_add_column("id")
+
 func add_row(row_id, row_data : Dictionary) -> void:
 	columns["id"].add_item(row_id)
 	for test_type in [ "color_matching", "word_matching", "continuous_performance" ]:

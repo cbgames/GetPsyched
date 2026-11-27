@@ -38,7 +38,7 @@ func _on_screen_complete(data=null) -> void:
 			store_trial_data()
 	step_index += 1
 	if step_index >= len(steps):
-		step_index = 0
+		get_tree().change_scene_to_file("res://Scenes/main_menu.tscn")
 	_update_displayed_screen()
 
 func _update_result_text() -> void:

@@ -11,7 +11,7 @@ config_version=5
 [application]
 
 config/name="GetPsyched"
-run/main_scene="uid://c6c78rhd2bqeq"
+run/main_scene="uid://dnacf1x5t1mpc"
 config/features=PackedStringArray("4.6", "GL Compatibility")
 config/icon="res://icon.svg"
 
