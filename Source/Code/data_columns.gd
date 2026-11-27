@@ -2,19 +2,26 @@ class_name DataColumns
 extends HBoxContainer
 
 var column_scene : PackedScene = preload("res://Scenes/data_column.tscn")
+var max_length : int = 0
 
 @onready var columns : Dictionary[String, DataColumn] = { "id": %Columns.get_child(0) }
 var all_column_names : Array[String] = [ "id" ]
 
 func add_row(row_id, row_data : Dictionary) -> void:
 	columns["id"].add_item(row_id)
-	for test_type in [ "color_matching", "word_matching" ]:
-		var test_data : Dictionary = row_data[test_type]
-		for item in test_data.keys():
-			var column_name : String = test_type + ":" + item
-			var column : DataColumn = get_or_add_column(column_name)
-			column.header = column_name
-			column.add_item(str(test_data[item]))
+	for test_type in [ "color_matching", "word_matching", "continuous_performance" ]:
+		if row_data.has(test_type):
+			var test_data : Dictionary = row_data[test_type]
+			for item in test_data.keys():
+				var column_name : String = test_type + ":" + item
+				var column : DataColumn = get_or_add_column(column_name)
+				column.header = column_name
+				column.add_item(str(test_data[item]))
+	for column in columns.values():
+		max_length = max(max_length, len(column.get_items()))
+	for column in columns.values():
+		while(len(column.get_items()) < max_length):
+			column.add_item("")
 
 func get_or_add_column(name : String) -> DataColumn:
 	if !all_column_names.has(name):
@@ -22,6 +29,8 @@ func get_or_add_column(name : String) -> DataColumn:
 		add_child(new_column)
 		columns[name] = new_column
 		all_column_names.append(name)
+		while(len(new_column.get_items()) < max_length):
+			new_column.add_item("")
 	return columns[name]
 
 func get_clipboard_data() -> String:
