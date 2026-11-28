@@ -17,6 +17,10 @@ func reset() -> void:
 
 func add_row(row_id, row_data : Dictionary) -> void:
 	columns["id"].add_item(row_id)
+	if row_data.has("overlay"):
+		var column : DataColumn = get_or_add_column("overlay")
+		column.header = "overlay"
+		column.add_item(str(row_data["overlay"]))
 	for test_type in [ "color_matching", "word_matching", "continuous_performance" ]:
 		if row_data.has(test_type):
 			var test_data : Dictionary = row_data[test_type]

@@ -44,6 +44,11 @@ layout_mode = 2
 size_flags_horizontal = 3
 text = "Copy Data"
 
+[node name="ClearButton" type="Button" parent="MarginContainer/VBoxContainer/HBoxContainer" unique_id=1182874740]
+layout_mode = 2
+size_flags_horizontal = 3
+text = "Erase Data"
+
 [node name="ExitButton" type="Button" parent="MarginContainer/VBoxContainer/HBoxContainer" unique_id=146639968]
 layout_mode = 2
 size_flags_horizontal = 3
@@ -67,4 +72,5 @@ header = "Id"
 
 [connection signal="pressed" from="MarginContainer/VBoxContainer/HBoxContainer/LoadButton" to="." method="_on_load_button_pressed"]
 [connection signal="pressed" from="MarginContainer/VBoxContainer/HBoxContainer/ClipboardButton" to="." method="_on_clipboard_button_pressed"]
+[connection signal="pressed" from="MarginContainer/VBoxContainer/HBoxContainer/ClearButton" to="." method="_on_clear_button_pressed"]
 [connection signal="pressed" from="MarginContainer/VBoxContainer/HBoxContainer/ExitButton" to="." method="_on_exit_button_pressed"]

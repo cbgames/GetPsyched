@@ -35,6 +35,7 @@ func _on_screen_complete(data=null) -> void:
 				print({ "continuous_performance" : data })
 				add_data_to_trial("continuous_performance", data)
 			_update_result_text()
+			add_data_to_trial("overlay", %Overlay.visible)
 			store_trial_data()
 	step_index += 1
 	if step_index >= len(steps):
