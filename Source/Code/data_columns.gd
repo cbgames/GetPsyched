@@ -37,7 +37,7 @@ func add_row(row_id, row_data : Dictionary) -> void:
 
 func get_or_add_column(name : String) -> DataColumn:
 	if !all_column_names.has(name):
-		var new_column = column_scene.instantiate(PackedScene.GEN_EDIT_STATE_INSTANCE)
+		var new_column = column_scene.instantiate()
 		add_child(new_column)
 		columns[name] = new_column
 		all_column_names.append(name)
