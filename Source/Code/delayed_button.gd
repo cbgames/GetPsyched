@@ -1,6 +1,6 @@
 extends Button
 
-@export var delay : float = 5
+@export var delay : float = 1
 
 func _ready() -> void:
 	visibility_changed.connect(on_visibility_changed)

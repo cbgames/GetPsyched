@@ -1,7 +1,8 @@
 class_name TestScreen
 extends Screen
 
-var colors : Array[String] = [ "red", "yellow", "green", "blue" ]
+var color_words : Array[String] = [ "red", "yellow", "green", "blue" ]
+var colors : Array[String] = [ "tomato", "goldenrod", "limegreen", "dodgerblue" ]
 
 enum TestType { WordMatch, ColorMatch }
 @export var type : TestType = TestType.WordMatch
@@ -30,10 +31,10 @@ func _on_visibility_changed() -> void:
 
 func randomize_buttons() -> void:
 	colors.shuffle()
-	var color1 : String = colors[0]
-	var color2 : String = colors[1]
-	var color3 : String = colors[2]
-	var color4 : String = colors[3]
+	var color1 : String = color_words[0]
+	var color2 : String = color_words[1]
+	var color3 : String = color_words[2]
+	var color4 : String = color_words[3]
 	Button1.text = color1
 	Button2.text = color2
 	Button3.text = color3
@@ -44,12 +45,12 @@ func randomize_prompt() -> void:
 	var incorrect_button = (correct_button + 1 + (randi() % 3)) % 4
 	match type:
 		TestType.WordMatch:
-			var word : String = colors[correct_button]
+			var word : String = color_words[correct_button]
 			var color : String = colors[incorrect_button]
 			Text.text = "[b][color=" + color + "]" + word + "[/color][/b]"
 		TestType.ColorMatch:
 			var color : String = colors[correct_button]
-			var word : String = colors[incorrect_button]
+			var word : String = color_words[incorrect_button]
 			Text.text = "[b][color=" + color + "]" + word + "[/color][/b]"
 
 func button_test(value: int) -> void:
