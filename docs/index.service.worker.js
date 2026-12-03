@@ -4,7 +4,7 @@
 // Incrementing CACHE_VERSION will kick off the install event and force
 // previously cached resources to be updated from the network.
 /** @type {string} */
-const CACHE_VERSION = '1796188715|3883028006';
+const CACHE_VERSION = '1796263625|876371358';
 /** @type {string} */
 const CACHE_PREFIX = 'GetPsyched-sw-cache-';
 const CACHE_NAME = CACHE_PREFIX + CACHE_VERSION;

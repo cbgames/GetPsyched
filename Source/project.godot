@@ -13,6 +13,7 @@ config_version=5
 config/name="GetPsyched"
 run/main_scene="uid://dnacf1x5t1mpc"
 config/features=PackedStringArray("4.6", "GL Compatibility")
+boot_splash/image="uid://77l6fvdsytr0"
 config/icon="uid://dqq8pq1bjx6x6"
 
 [autoload]
